@@ -4,7 +4,10 @@
 const KEY='poui.v1';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ic=(n,fill)=>`<i class="${fill?'ph-fill':'ph'} ph-${n}" aria-hidden="true"></i>`;
+const ic=(n,fill)=>`<i class="${fill?'ph-fill':'ph-light'} ph ph-${n}" aria-hidden="true"></i>`;
+const isle=n=>`<span class="isle">${ic(n||'arrow-up-right')}</span>`;
+const COVER={'c-math':'img/c-math.jpg','c-amath':'img/c-amath.jpg','c-bio':'img/c-bio.jpg','c-eng':'img/c-eng.jpg'};
+const cover=c=>COVER[c.id]||'img/group.jpg';
 const uid=p=>p+Math.random().toString(36).slice(2,8);
 const initials=n=>n.split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase();
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -157,6 +160,7 @@ function shell(role,page,crumbs,html){
   <aside class="side" aria-label="Main navigation">
     <a class="brand" href="#/">${markEl()}<span>Poui Online Academy<small>${cfg.label} portal</small></span></a>
     <nav class="nav">${cfg.items.map(it=>navA(it)).join('')}</nav>
+    ${sideCard(role)}
     <div class="side-foot">
       <div class="nav">
         <a href="#" data-act="theme">${ic(isDark?'sun':'moon')}<span>${isDark?'Light mode':'Dark mode'}</span></a>
@@ -190,6 +194,7 @@ function shell(role,page,crumbs,html){
     </nav></div></div>
   </div>`;
 }
+function sideCard(role){if(role==='a')return`<a class="side-card" href="#/a/classes" style="background-image:url(img/admin.jpg)"><b>${S.classes.length} classes a week</b><span>All on Zoom, Form 4B</span></a>`;const sd=schoolDay();const k=sessionsOn(sd,role==='t'?x=>x.teacher===tid():null)[0];if(!k)return'';const c=course(k.course);return`<a class="side-card" href="#/${role}/timetable" style="background-image:url(${cover(c)})"><span>Next class · ${DAYS[sd.getDay()].slice(0,3)} ${fmtTime(k.start)}</span><b>${esc(c.title)}</b></a>`;}
 const markEl=()=>`<span class="mark" aria-hidden="true">P</span>`;
 const crumb=(...parts)=>parts.map((p,i)=>i<parts.length-1?`<a href="${p[1]}">${esc(p[0])}</a>${ic('caret-right')}`:`<b>${esc(p[0])}</b>`).join('');
 
@@ -201,9 +206,10 @@ function landing(){
     <div class="row"><button class="icon-btn" data-act="theme" aria-label="Toggle dark mode">${ic(document.documentElement.dataset.theme==='dark'?'sun':'moon')}</button><a class="btn primary" href="#/login">Open the demo</a></div></header>
   <section class="lp-hero">
     <div>
+      <span class="hero-tag">${ic('graduation-cap')}Online school platform for Trinidad and Tobago</span>
       <h1>Your whole school,<br>in one calm place.</h1>
       <p>Lessons, quizzes, homework, grades and Zoom classes for every student and teacher. Built for the phones your students already have.</p>
-      <div class="row"><a class="btn primary lg" href="#/login">Open the demo ${ic('arrow-right')}</a><a class="btn lg" href="#features">See what is inside</a></div>
+      <div class="row"><a class="btn primary lg" href="#/login">Open the demo ${isle()}</a><a class="btn lg" href="#features">See what is inside</a></div>
     </div>
     <div class="hero-art"><img src="img/hero.jpg" alt="Student watching an online lesson on a laptop" width="1400" height="934" fetchpriority="high">
       ${k?`<div class="card float-card"><div class="row" style="justify-content:space-between"><span class="badge acc">${ic('video-camera')}Next class</span><span class="mono faint" style="font-size:12.5px">${fmtTime(k.start)}</span></div>
@@ -223,7 +229,7 @@ function landing(){
   <section class="lp-band"><img src="img/group.jpg" alt="Three students working together on laptops" loading="lazy" width="1200" height="800">
     <div class="txt"><h2>Made for how Trinidad and Tobago studies.</h2>
       <ul><li>${ic('device-mobile')}<span>Light enough for budget Android phones and patchy data.</span></li><li>${ic('video-camera')}<span>Classes stay on your school's own Zoom. One tap to join, attendance logs itself.</span></li><li>${ic('file-pdf')}<span>Notes download once and open offline.</span></li></ul>
-      <div><a class="btn primary" href="#/login">Open the demo ${ic('arrow-right')}</a></div></div>
+      <div><a class="btn primary" href="#/login">Open the demo ${isle()}</a></div></div>
   </section>
   <footer class="lp-foot"><span>Poui Online Academy is a placeholder name for this demo.</span><span>Prototype by Portside Digital</span></footer>
   </div>`;
@@ -235,7 +241,7 @@ function lpFeats(r){
   return F[r].map(f=>`<div class="feat">${ic(f[0])}<b>${f[1]}</b><p>${f[2]}</p></div>`).join('');
 }
 function login(){
-  return `<div class="login"><div class="card login-card">
+  return `<div class="login"><div class="login-cap"><span class="pill-tag">Online school</span><h2>Learning that fits in your pocket.</h2><p>Lessons, homework and Zoom classes for Poui students, teachers and staff.</p></div><div class="card login-card">
     <a class="brand" href="#/" style="padding:0">${markEl()}<span>Poui Online Academy</span></a>
     <h1>Sign in</h1><p class="muted">Pick a role to explore. Each one is filled with sample data.</p>
     <div class="stack" style="gap:10px;margin-top:20px">
@@ -275,7 +281,9 @@ function sHome(){
   const all=S.courses.flatMap(allLessons);const overall=pct(all.filter(l=>S.completed[l.id]).length,all.length);
   const h=new Date().getHours();const greet=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
   const news=S.announcements.slice().sort((a,b)=>b.at.localeCompare(a.at)).slice(0,2);
-  return `<div class="page-h"><div><h1>${greet}, ${esc(me.name.split(' ')[0])}</h1><p>${DAYS[new Date().getDay()]} ${new Date().getDate()} ${MON[new Date().getMonth()]}. ${tasks.length?`You have ${tasks.length} thing${tasks.length>1?'s':''} due soon.`:'You are all caught up.'}</p></div></div>
+  const nk=sessionsOn(sd)[0];
+  return `<section class="banner rv" style="background-image:url(img/group.jpg);background-position:center 35%"><div class="banner-top"><div><h1>${greet}, ${esc(me.name.split(' ')[0])}</h1><p>${DAYS[new Date().getDay()]} ${new Date().getDate()} ${MON[new Date().getMonth()]}. ${tasks.length?`You have ${tasks.length} thing${tasks.length>1?'s':''} due soon.`:'You are all caught up.'}</p></div><a class="btn primary" href="#/s/courses">Continue learning ${isle()}</a></div>
+  <div class="chips"><span class="chip"><span class="ci">${ic('chart-pie-slice')}</span><span><b>${overall}%</b>course progress</span></span><span class="chip"><span class="ci">${ic('check-square-offset')}</span><span><b>${tasks.length} due</b>this week</span></span>${nk?`<span class="chip"><span class="ci">${ic('video-camera')}</span><span><b>${fmtTime(nk.start)}</b>${esc(course(nk.course).title)}</span></span>`:''}</div></section>
   <div class="dash">
     <div class="stack">
       <section class="card"><div class="card-h"><h3>${isToday?"Today's classes":DAYS[sd.getDay()]+"'s classes"}</h3><a class="btn ghost sm" href="#/s/timetable">Full timetable</a></div>
@@ -300,16 +308,16 @@ function taskRow(t){
 function annItem(n){return`<article class="ann"><div class="ann-h"><span class="avatar">${initials(n.by)}</span><div><b>${esc(n.by)}</b> · ${esc(n.role)}<div class="faint" style="font-size:12.5px">${ago(n.at)}${n.course!=='all'&&course(n.course)?' · '+esc(course(n.course).title):' · Whole school'}</div></div></div><h3>${esc(n.title)}</h3><p>${esc(n.body)}</p></article>`;}
 function sCourses(){
   return `<div class="page-h"><div><h1>Courses</h1><p>Form 4B · ${S.courses.length} subjects</p></div></div>
-  <div class="course-grid">${S.courses.map(c=>{const p=courseProgress(c);const ls=allLessons(c);return`<a class="card course-card" href="#/s/course/${c.id}">
-    <div class="row" style="align-items:flex-start"><span class="subj">${ic(c.icon)}</span><div class="li-main"><h3 style="font-size:16px">${esc(c.title)}</h3><div class="li-sub">${esc(teacher(c.teacher).name)}</div></div><span class="mono muted" style="font-size:13px">${p}%</span></div>
+  <div class="course-grid">${S.courses.map(c=>{const p=courseProgress(c);const ls=allLessons(c);return`<a class="card course-card rv" href="#/s/course/${c.id}"><div class="cover" style="background-image:url(${cover(c)})"><span class="pct">${p}%</span><span class="subj">${ic(c.icon)}</span></div><div class="course-body">
+    <div><h3 style="font-size:17px">${esc(c.title)}</h3><div class="li-sub">${esc(teacher(c.teacher).name)}</div></div>
     <p class="muted" style="font-size:14px">${esc(c.desc)}</p>
     <div class="bar"><i style="width:${p}%"></i></div>
-    <div class="meta"><span>${ic('stack')}${c.modules.length} module${c.modules.length>1?'s':''}</span><span>${ic('play-circle')}${ls.length} lessons</span><span>${ic('check-circle')}${ls.filter(l=>S.completed[l.id]).length} done</span></div></a>`;}).join('')}</div>`;
+    <div class="meta"><span>${ic('stack')}${c.modules.length} module${c.modules.length>1?'s':''}</span><span>${ic('play-circle')}${ls.length} lessons</span><span>${ic('check-circle')}${ls.filter(l=>S.completed[l.id]).length} done</span></div></div></a>`;}).join('')}</div>`;
 }
 function sCourse(id){
   const c=course(id);if(!c)return notFound();
   const p=courseProgress(c);const next=allLessons(c).find(l=>!S.completed[l.id]);
-  return `<div class="page-h"><div class="row" style="align-items:flex-start;gap:14px"><span class="subj">${ic(c.icon)}</span><div><h1>${esc(c.title)}</h1><p>${esc(teacher(c.teacher).name)} · ${p}% complete</p></div></div>${next?`<a class="btn primary" href="#/s/lesson/${next.id}">${ic('play')}Continue: ${esc(next.title)}</a>`:'<span class="badge ok">'+ic('check')+'Course complete</span>'}</div>
+  return `<section class="banner course-head rv" style="background-image:url(${cover(c)})"><div class="banner-top"><div><span class="pill-tag">${esc(c.form)}</span><h1 style="margin-top:12px">${esc(c.title)}</h1><p>${esc(teacher(c.teacher).name)} · ${p}% complete</p></div>${next?`<a class="btn primary" href="#/s/lesson/${next.id}">${ic('play',true)}Continue: ${esc(next.title)}</a>`:'<span class="badge ok">'+ic('check')+'Course complete</span>'}</div></section>
   <div class="stack">${c.modules.map((m,mi)=>{const done=m.lessons.filter(l=>S.completed[l.id]).length;return`<section class="card module"><div class="module-h"><h3>Module ${mi+1}: ${esc(m.title)}</h3><span class="mono muted" style="font-size:13px">${done}/${m.lessons.length}</span></div>
     ${m.lessons.map(l=>`<a class="lesson-row" href="#/s/lesson/${l.id}"><span class="check ${S.completed[l.id]?'done':''}">${ic('check')}</span><div class="li-main"><div class="li-title">${esc(l.title)}</div><div class="li-sub">Video · ${l.mins} min · Notes PDF</div></div>${ic('caret-right')}</a>`).join('')}</section>`;}).join('')}
   ${(()=>{const qs=S.quizzes.filter(q=>q.course===id),as=S.assignments.filter(a=>a.course===id);if(!qs.length&&!as.length)return'';return`<section class="card"><div class="card-h"><h3>Quizzes and assignments</h3></div><div class="card-b" style="padding-top:4px"><div class="list">${studentTasks().filter(t=>t.course===id).map(taskRow).join('')}</div></div></section>`;})()}</div>`;
@@ -394,10 +402,11 @@ function tHome(){
   const roster=S.students.filter(s=>s.status==='Active').length;
   const myLast=S.classes.filter(k=>k.teacher===tid()).length*roster;
   const att=pct(lastWeek.filter(a=>a.key<'z'&&fromIso(a.key.split('|')[1])<weekMonday(sd)).length,myLast);
-  return `<div class="page-h"><div><h1>Good to see you, ${esc(t.name.split(' ')[0])}</h1><p>${isToday?'Here is your day.':'Here is '+DAYS[sd.getDay()]+', your next school day.'}</p></div><a class="btn primary" href="#/t/quiz-new">${ic('plus')}New quiz</a></div>
+  return `<section class="banner rv" style="background-image:url(img/teacher.jpg);background-position:center 30%"><div class="banner-top"><div><h1>Good to see you, ${esc(t.name.split(' ')[0])}</h1><p>${isToday?'Here is your day.':'Here is '+DAYS[sd.getDay()]+', your next school day.'}</p></div><div class="row"><a class="btn" href="#/t/timetable">${ic('calendar-dots')}Week</a><a class="btn primary" href="#/t/quiz-new">New quiz ${isle('plus')}</a></div></div>
+  ${mine[0]?`<div class="chips"><span class="chip"><span class="ci">${ic('video-camera')}</span><span><b>${fmtTime(mine[0].start)}</b>first class, ${esc(course(mine[0].course).title)}</span></span><span class="chip"><span class="ci">${ic('pen-nib')}</span><span><b>${marks.length}</b>to mark</span></span></div>`:''}</section>
   <div class="stats" style="margin-bottom:18px">
     <div class="card stat"><div class="k">${ic('video-camera')}Classes ${isToday?'today':DAYS[sd.getDay()].slice(0,3)}</div><div class="v">${mine.length}</div></div>
-    <a class="card stat" href="#/t/marking"><div class="k">${ic('pen-nib')}To mark</div><div class="v">${marks.length}</div><div class="d">submissions waiting</div></a>
+    <a class="card stat hot" href="#/t/marking"><div class="k">${ic('pen-nib')}To mark</div><div class="v">${marks.length}</div><div class="d">submissions waiting</div></a>
     <div class="card stat"><div class="k">${ic('user-check')}Attendance</div><div class="v">${att}%</div><div class="d">last week, your classes</div></div>
     <div class="card stat"><div class="k">${ic('users-three')}Students</div><div class="v">${roster}</div><div class="d">Form 4B</div></div>
   </div>
@@ -507,12 +516,12 @@ function aHome(){
   const avg=Math.round(byDay.reduce((a,b)=>a+b.p,0)/5);
   const all=S.courses.flatMap(allLessons);const pend=S.submissions.filter(s=>s.status==='submitted').length;
   const recent=[...S.submissions.map(s=>({at:s.at,t:`${student(s.student).name} handed in ${(S.assignments.find(a=>a.id===s.asg)||{}).title}`,i:'file-arrow-up'})),...S.announcements.map(n=>({at:n.at,t:`${n.by} posted "${n.title}"`,i:'megaphone-simple'}))].sort((a,b)=>b.at.localeCompare(a.at)).slice(0,6);
-  return `<div class="page-h"><div><h1>School overview</h1><p>Term 1 · Week of ${fmtDate(iso(weekMonday(sd)))}</p></div><a class="btn" href="#/a/news">${ic('megaphone-simple')}Announce</a></div>
+  return `<section class="banner rv" style="background-image:url(img/admin.jpg);background-position:center 60%"><div class="banner-top"><div><span class="pill-tag">Term 1</span><h1 style="margin-top:12px">School overview</h1><p>Week of ${fmtDate(iso(weekMonday(sd)))}. Everything running at Poui, in one view.</p></div><a class="btn primary" href="#/a/news">Announce ${isle('megaphone-simple')}</a></div></section>
   <div class="stats" style="margin-bottom:18px">
     <a class="card stat" href="#/a/students"><div class="k">${ic('student')}Students</div><div class="v">${S.students.length}</div><div class="d">${active.length} active</div></a>
     <a class="card stat" href="#/a/teachers"><div class="k">${ic('chalkboard-teacher')}Teachers</div><div class="v">${S.teachers.length}</div><div class="d">${S.courses.length} courses running</div></a>
     <a class="card stat" href="#/a/classes"><div class="k">${ic('video-camera')}Classes a week</div><div class="v">${S.classes.length}</div><div class="d">all on Zoom</div></a>
-    <div class="card stat"><div class="k">${ic('pen-nib')}Waiting to be marked</div><div class="v">${pend}</div><div class="d">across all subjects</div></div>
+    <div class="card stat hot"><div class="k">${ic('pen-nib')}Waiting to be marked</div><div class="v">${pend}</div><div class="d">across all subjects</div></div>
   </div>
   <div class="dash"><section class="card"><div class="card-h"><h3>Attendance last week</h3><span class="mono muted">${avg}% average</span></div><div class="card-b"><div class="cols">${byDay.map(x=>`<div class="c"><em>${x.p}%</em><i style="height:${Math.max(3,Math.round(x.p*.72))}%"></i><span>${DAYS[x.d].slice(0,3)}</span></div>`).join('')}</div></div></section>
   <section class="card"><div class="card-h"><h3>Recent activity</h3></div><div class="card-b" style="padding-top:4px"><div class="list">${recent.map(r=>`<div class="li"><span class="subj" style="width:32px;height:32px;border-radius:8px">${ic(r.i)}</span><div class="li-main"><div class="li-title" style="font-size:14px;white-space:normal">${esc(r.t)}</div><div class="li-sub">${ago(r.at)}</div></div></div>`).join('')}</div></div></section></div>
@@ -521,11 +530,24 @@ function aHome(){
 
 function notFound(){return`<div class="empty" style="padding:80px 16px">${ic('compass')}<b style="color:var(--text)">That page is not here</b><a class="btn" href="#/login">Back to roles</a></div>`;}
 
+/* ---------- Reveal ---------- */
+let io,quiet=false;
+function reveal(){
+  const els=[...document.querySelectorAll('.content .card:not(.rv),.content .banner,.lp-roles .feat,.lp-band,.role-pick button')];
+  els.forEach(e=>e.classList.add('rv'));
+  const all=[...document.querySelectorAll('.rv')];
+  if(quiet){all.forEach(e=>e.classList.add('in'));return;}
+  if(!('IntersectionObserver' in window)){all.forEach(e=>e.classList.add('in'));return;}
+  if(io)io.disconnect();
+  io=new IntersectionObserver(es=>{let n=0;es.forEach(en=>{if(en.isIntersecting){en.target.style.setProperty('--d',Math.min(n++*70,350)+'ms');en.target.classList.add('in');io.unobserve(en.target);}});},{rootMargin:'0px 0px -6% 0px'});
+  all.forEach(e=>io.observe(e));
+}
+function rerenderNoAnim(){}
 /* ---------- Router ---------- */
 function route(){
   const h=location.hash.replace(/^#\/?/,'');const [role,page,id]=h.split('/');
   closeModal();const app=$('#app');
-  if(!role){app.innerHTML=landing();document.title='Poui Online Academy';window.scrollTo(0,0);return;}
+  if(!role){app.innerHTML=landing();reveal();document.title='Poui Online Academy';window.scrollTo(0,0);return;}
   if(role==='login'){app.innerHTML=login();document.title='Sign in · Poui Online Academy';window.scrollTo(0,0);return;}
   if(!NAV[role]){location.hash='#/';return;}
   const p=page||'home';let html,cr,navKey=p;
@@ -542,14 +564,15 @@ function route(){
   const fn=V[role][p];
   if(fn){[html,cr]=fn();}else{html=notFound();cr='';}
   app.innerHTML=shell(role,navKey,cr,html);
+  reveal();
   document.title=(NAV[role].items.find(i=>i.k===navKey)||{t:R}).t+' · Poui '+R;
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',()=>{adminQ='';route();});
 
 /* ---------- Events ---------- */
-function setTheme(){const d=document.documentElement;const n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('poui.theme',n);}catch(e){}const m=document.querySelector('meta[name=theme-color]');if(m)m.content=n==='dark'?'#141619':'#F4F5F7';const y=window.scrollY;route();window.scrollTo(0,y);}
-function rerender(){const y=window.scrollY;route();window.scrollTo(0,y);}
+function setTheme(){const d=document.documentElement;const n=d.dataset.theme==='dark'?'light':'dark';d.dataset.theme=n;try{localStorage.setItem('poui.theme',n);}catch(e){}const m=document.querySelector('meta[name=theme-color]');if(m)m.content=n==='dark'?'#141619':'#F4F5F7';const y=window.scrollY;quiet=true;route();quiet=false;window.scrollTo(0,y);}
+function rerender(){const y=window.scrollY;quiet=true;route();quiet=false;window.scrollTo(0,y);}
 function csv(rows,name){const s=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);}
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');if(!el)return;const act=el.dataset.act;
