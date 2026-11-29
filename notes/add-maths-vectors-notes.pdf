@@ -1,0 +1,46 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 754 >>
+stream
+BT /F2 20 Tf 56 760 Td (Vectors in two dimensions) Tj ET
+BT /F1 10 Tf 56 742 Td (Poui Online Academy  |  Lesson notes  |  Demo document) Tj ET
+BT /F2 13 Tf 56 708 Td (Key ideas) Tj ET
+BT /F1 11 Tf 56 686 Td (A vector has size \(magnitude\) and direction.) Tj ET
+BT /F1 11 Tf 56 670 Td (Column notation: the vector \(3, 4\) moves 3 right and 4 up.) Tj ET
+BT /F1 11 Tf 56 654 Td (Magnitude of \(a, b\) is the square root of a squared plus b squared.) Tj ET
+BT /F2 13 Tf 56 628 Td (Worked example) Tj ET
+BT /F1 11 Tf 56 606 Td (|\(3, 4\)| = square root of \(9 + 16\) = 5) Tj ET
+BT /F2 13 Tf 56 580 Td (Adding vectors) Tj ET
+BT /F1 11 Tf 56 558 Td (\(1, 2\) + \(4, -1\) = \(5, 1\)) Tj ET
+BT /F1 11 Tf 56 542 Td (Add the x parts, then add the y parts.) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1200
+%%EOF

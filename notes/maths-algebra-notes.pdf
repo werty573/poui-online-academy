@@ -1,0 +1,50 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 924 >>
+stream
+BT /F2 20 Tf 56 760 Td (Algebra basics) Tj ET
+BT /F1 10 Tf 56 742 Td (Poui Online Academy  |  Lesson notes  |  Demo document) Tj ET
+BT /F2 13 Tf 56 708 Td (Key ideas) Tj ET
+BT /F1 11 Tf 56 686 Td (A variable is a letter that stands for an unknown number.) Tj ET
+BT /F1 11 Tf 56 670 Td (An equation says two expressions are equal, for example 3x + 5 = 20.) Tj ET
+BT /F1 11 Tf 56 654 Td (To solve, do the same thing to both sides until x is alone.) Tj ET
+BT /F2 13 Tf 56 628 Td (Worked example) Tj ET
+BT /F1 11 Tf 56 606 Td (3x + 5 = 20) Tj ET
+BT /F1 11 Tf 56 590 Td (3x = 15   \(subtract 5 from both sides\)) Tj ET
+BT /F1 11 Tf 56 574 Td (x = 5     \(divide both sides by 3\)) Tj ET
+BT /F2 13 Tf 56 548 Td (Practice) Tj ET
+BT /F1 11 Tf 56 526 Td (1. 2x + 7 = 19) Tj ET
+BT /F1 11 Tf 56 510 Td (2. 5y - 4 = 21) Tj ET
+BT /F1 11 Tf 56 494 Td (3. 4\(a + 2\) = 36) Tj ET
+BT /F1 11 Tf 56 468 Td (Answers: x = 6, y = 5, a = 7) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000000321 00000 n 
+0000000396 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1370
+%%EOF
